@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Mastery - အခြေခံမှ အဆင့်မြင့်အထိ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gradient: linear-gradient(135deg, #3498db, #2c3e50);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover i {
+            transform: rotate(15deg);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.05"><path d="M0 70l50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30 50 30 50-30v100H0z"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 25%;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .course-card:hover .course-image::after {
+            opacity: 1;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--light);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-level.beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .course-level.intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .course-level.advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .course-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .course-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Lesson Section */
+        .lesson-section {
+            padding: 5rem 0;
+            display: none;
+        }
+
+        .lesson-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lesson-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lesson-title {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .lesson-content {
+            margin-bottom: 2rem;
+        }
+
+        .lesson-content h3 {
+            margin: 1.5rem 0 1rem;
+            color: var(--primary);
+        }
+
+        .code-editor {
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-editor::before {
+            content: 'JavaScript';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255,255,255,0.1);
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            border-bottom-left-radius: 5px;
+        }
+
+        .code-comment {
+            color: #7f8c8d;
+        }
+
+        .code-keyword {
+            color: #e74c3c;
+        }
+
+        .code-string {
+            color: #2ecc71;
+        }
+
+        .code-function {
+            color: #3498db;
+        }
+
+        .code-number {
+            color: #f39c12;
+        }
+
+        .practice-area {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .practice-area h4 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .practice-result {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 100px;
+            transition: all 0.3s;
+        }
+
+        .practice-result.show {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            padding: 3rem 0;
+            background: var(--light);
+            display: none;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg, 
+                rgba(255, 255, 255, 0.2) 25%, 
+                transparent 25%, 
+                transparent 50%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.2) 75%, 
+                transparent 75%, 
+                transparent
+            );
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 2rem;
+            animation: slideInUp 0.5s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            list-style: none;
+        }
+
+        .quiz-options li {
+            margin-bottom: 0.8rem;
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-options li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .quiz-options li:hover::before {
+            left: 100%;
+        }
+
+        .quiz-options li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .quiz-options li.correct {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+
+        .quiz-options li.incorrect {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Authentication Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: slideInDown 0.3s;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: var(--accent);
+        }
+
+        /* Copy Protection */
+        .no-copy {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .protection-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .protection-message {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .lesson-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="no-copy">
+    <!-- Copy Protection Overlay -->
+    <div class="protection-overlay" id="protection-overlay">
+        <div class="protection-message">
+            <h3>မူပိုင်ခွင့် သတိပေးချက်</h3>
+            <p>ဤဝက်ဘ်ဆိုက်ရှိ ကုဒ်များကို ကူးယူခြင်း မပြုရန် ကျေးဇူးပြု၍ သတိပေးအပ်ပါသည်။</p>
+            <button class="btn btn-primary" id="close-protection">နားလည်ပါသည်</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Authentication Modals -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-login">&times;</button>
+            <h2>အကောင့်ဝင်ရန်</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">အီးမေးလ်</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">စကားဝှက်</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ဝင်မည်</button>
+                <div class="form-footer">
+                    <p>အကောင့်မရှိသေးပါက? <a href="#" id="show-register">မှတ်ပုံတင်ရန်</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-register">&times;</button>
+            <h2>မှတ်ပုံတင်ရန်</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-name">အမည်</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">အီးမေးလ်</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">စကားဝှက်</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">စကားဝှက်အတည်ပြုရန်</label>
+                    <input type="password" id="register-confirm" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">မှတ်ပုံတင်မည်</button>
+                <div class="form-footer">
+                    <p>အကောင့်ရှိပြီးသားလား? <a href="#" id="show-login">ဝင်မည်</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fab fa-js-square"></i>
+                    <span>JS Mastery</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link" data-section="home">ပင်မစာမျက်နှာ</a></li>
+                    <li><a href="#" class="nav-link" data-section="courses">သင်ခန်းစာများ</a></li>
+                    <li><a href="#" class="nav-link" data-section="progress">တိုးတက်မှု</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="login-btn">ဝင်ရန်</button>
+                    <button class="btn btn-primary" id="register-btn">မှတ်ပုံတင်ရန်</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home-section">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>JavaScript ကို အခြေခံမှ အဆင့်မြင့်အထိ သင်ယူပါ</h1>
+                    <p>ကျွန်ုပ်တို့၏ ပြည့်စုံသော သင်ရိုးညွှန်းတမ်းဖြင့် JavaScript ကို လက်တွေ့ကျကျ သင်ယူပါ။ အခမဲ့သင်ခန်းစာများ၊ လက်တွေ့လေ့ကျင့်ခန်းများနှင့် ကျွမ်းကျင်သူများ၏ လမ်းညွှန်မှုများ။</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="start-learning">စတင်သင်ယူရန်</button>
+                        <button class="btn btn-outline" id="watch-demo">ဗီဒီယိုကြည့်ရန်</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>ကျွန်ုပ်တို့၏ ထူးခြားချက်များ</h2>
+                    <p>ကျွန်ုပ်တို့၏ သင်ကြားရေးနည်းလမ်းသည် သင့်အား JavaScript ကို ထိရောက်စွာ သင်ယူနိုင်စေရန် ဒီဇိုင်းထုတ်ထားပါသည်</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>လက်တွေ့လေ့ကျင့်ခန်းများ</h3>
+                        <p>စာသားများဖတ်ရုံဖြင့်မဟုတ်ဘဲ လက်တွေ့ကုဒ်ရေးသားခြင်းဖြင့် သင်ယူပါ။</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>တကယ့်စီးပွားရေးလုပ်ငန်းများအတွက်</h3>
+                        <p>လက်ရှိစီးပွားရေးလုပ်ငန်းများတွင် အသုံးပြုနေသော နည်းပညာများကို သင်ကြားပေးပါသည်။</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>အသိုင်းအဝိုင်း</h3>
+                        <p>ကျွမ်းကျင်သူများနှင့် တွေ့ဆုံဆွေးနွေးပြီး သင့်မေးခွန်းများကို ဖြေရှင်းနိုင်ပါသည်။</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses">
+            <div class="container">
+                <div class="section-title">
+                    <h2>သင်တန်းများ</h2>
+                    <p>သင့်ရဲ့ JavaScript ခရီးစဉ်အတွက် ပြည့်စုံသော သင်ရိုးညွှန်းတမ်း</p>
+                </div>
+                <div class="courses-grid" id="courses-grid">
+                    <!-- Courses will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Lesson Section -->
+    <section class="lesson-section" id="lesson-section">
+        <div class="container">
+            <div class="lesson-container">
+                <div class="lesson-header">
+                    <h2 class="lesson-title" id="lesson-title">သင်ခန်းစာ</h2>
+                    <button class="btn btn-outline" id="back-to-courses">သင်တန်းများသို့ ပြန်သွားရန်</button>
+                </div>
+                <div class="lesson-content" id="lesson-content">
+                    <!-- Lesson content will be dynamically loaded here -->
+                </div>
+                <div class="lesson-navigation">
+                    <button class="btn btn-outline" id="prev-lesson">ယခင်သင်ခန်းစာ</button>
+                    <button class="btn btn-primary" id="next-lesson">နောက်သင်ခန်းစာ</button>
+                </div>
+            </div>
+            <div class="quiz-container" id="quiz-container">
+                <!-- Quiz will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section class="progress-section" id="progress-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>သင့်ရဲ့ တိုးတက်မှု</h2>
+                <p>သင်ပြီးဆုံးထားသော သင်ခန်းစာများနှင့် သင့်ရဲ့ လေ့လာမှုအခြေအနေ</p>
+            </div>
+            <div class="progress-container">
+                <h3>သင်ခန်းစာများ ပြီးဆုံးမှု</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="completed-lessons">0</span>
+                    <span id="total-lessons">0</span>
+                </div>
+                <div id="completed-courses-list" style="margin-top: 2rem;">
+                    <!-- Completed courses will be listed here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JS Mastery</h3>
+                    <p>JavaScript ကို အခြေခံမှ အဆင့်မြင့်အထိ သင်ကြားပေးသော ပလက်ဖောင်း</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>သင်ခန်းစာများ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">JavaScript အခြေခံ</a></li>
+                        <li><a href="#">DOM Manipulation</a></li>
+                        <li><a href="#">Async JavaScript</a></li>
+                        <li><a href="#">ES6+ Features</a></li>
+                        <li><a href="#">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>အခြား</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">အကြောင်း</a></li>
+                        <li><a href="#">ဆက်သွယ်ရန်</a></li>
+                        <li><a href="#">အသုံးပြုရန်စည်းမျဉ်း</a></li>
+                        <li><a href="#">ကိုယ်ရေးကိုယ်တာမူဝါဒ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 JS Mastery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript Lessons Data - Complete Curriculum
+        const courses = [
+            {
+                id: 1,
+                title: "JavaScript အခြေခံ",
+                level: "beginner",
+                description: "Variable, Data Types, Functions, Control Flow အစရှိသည်တို့ကို စတင်လေ့လာပါ။",
+                duration: "၁၀ နာရီ",
+                lessons: 8,
+                icon: "fab fa-js-square",
+                lessons: [
+                    {
+                        id: 1,
+                        title: "Variable များနှင့် Data Types",
+                        content: `
+                            <h3>Variable ဆိုတာဘာလဲ?</h3>
+                            <p>Variable သည် data သိုလှောင်ရန်အတွက် container တစ်ခုဖြစ်ပါသည်။ JavaScript တွင် variable သတ်မှတ်ရန် let, const, var ဟူ၍ သုံးမျိုးရှိပါသည်။</p>
+                            
+                            <div class="code-editor">
+                                <span class="code-comment">// Variable declarations</span><br>
+                                <span class="code-keyword">let</span> name = <span class="code-string">"John"</span>; <span class="code-comment">// Can be reassigned</span><br>
+                                <span class="code-keyword">const</span> age = <span class="code-number">25</span>; <span class="code-comment">// Cannot be reassigned</span><br>
+                                <span class="code-keyword">var</span> isStudent = <span class="code-keyword">true</span>; <span class="code-comment">// Old way, function scoped</span>
+                            </div>
+                            
+                            <h3>Data Types အမျိုးအစားများ</h3>
+                            <p>JavaScript တွင် primitive data types များစွာရှိပါသည်။</p>
+                            
+                            <div class="code-editor">
+                                <span class="code-comment">// String - Text values</span><br>
+                                <span class="code-keyword">let</span> message = <span class="code-string">"Hello World"</span>;<br><br>
+                                
+                                <span class="code-comment">// Number - Integer and floating point</span><br>
+                                <span class="code-keyword">let</span> count = <span class="code-number">10</span>;<br>
+                                <span class="code-keyword">let</span> price = <span class="code-number">99.99</span>;<br><br>
+                                
+                                <span class="code-comment">// Boolean - true or false</span><br>
+                                <span class="code-keyword">let</span> isActive = <span class="code-keyword">true</span>;<br>
+                                <span class="code-keyword">let</span> isCompleted = <span class="code-keyword">false</span>;<br><br>
+                                
+                                <span class="code-comment">// Undefined - Variable declared but not assigned</span><br>
+                                <span class="code-keyword">let</span> undefinedVar;<br><br>
+                                
+                                <span class="code-comment">// Null - Intentional absence of value</span><br>
+                                <span class="code-keyword">let</span> emptyValue = <span class="code-keyword">null</span>;
+                            </div>
+                            
+                            <div class="practice-area">
+                                <h4>လေ့ကျင့်ခန်း</h4>
+                                <p>အောက်ပါ variable များကို သတ်မှတ်ပါ။</p>
+                                <button class="btn btn-primary" onclick="runPractice1()">Run Code</button>
+                                <div class="practice-result" id="practice-result-1"></div>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "အောက်ပါ variable declaration များအနက် မှန်ကန်သောအချက်ကို ရွေးချယ်ပါ။",
+                            options: [
+                                "const variable ကို reassign လုပ်နိုင်သည်",
+                                "let variable ကို reassign လုပ်နိုင်သည်",
+                                "var သည် block scoped ဖြစ်သည်",
+                                "const ဖြင့် declare လုပ်ထားသော variable ကို update လုပ်နိုင်သည်"
+                            ],
+                            correct: 1
+                        }
+                    },
+                    {
+                        id: 2,
+                        title: "Functions များအကြောင်း",
+                        content: `
+                            <h3>Function ဆိုတာဘာလဲ?</h3>
+                            <p>Function သည် code block တစ်ခုဖြစ်ပြီး တိကျသော task တစ်ခုကို လုပ်ဆောင်ရန် ဒီဇိုင်းထုတ်ထားပါသည်။ Function များကို reuse လုပ်နိုင်ပြီး code ကို organized ဖြစ်စေပါသည်။</p>
+                            
+                            <div class="code-editor">
+                                <span class="code-comment">// Function declaration</span><br>
+                                <span class="code-keyword">function</span> <span class="code-function">greet</span>(name) {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">"Hello, "</span> + name;<br>
+                                }<br><br>
+                                
+                                <span class="code-comment">// Function expression</span><br>
+                                <span class="code-keyword">const</span> calculateArea = <span class="code-keyword">function</span>(width, height) {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">return</span> width * height;<br>
+                                };<br><br>
+                                
+                                <span class="code-comment">// Arrow function (ES6)</span><br>
+                                <span class="code-keyword">const</span> multiply = (a, b) => a * b;<br><br>
+                                
+                                <span class="code-comment">// Function calls</span><br>
+                                <span class="code-keyword">let</span> message = <span class="code-function">greet</span>(<span class="code-string">"Alice"</span>);<br>
+                                <span class="code-keyword">let</span> area = <span class="code-function">calculateArea</span>(<span class="code-number">5</span>, <span class="code-number">3</span>);<br>
+                                <span class="code-keyword">let</span> result = <span class="code-function">multiply</span>(<span class="code-number">4</span>, <span class="code-number">7</span>);
+                            </div>
+                            
+                            <div class="practice-area">
+                                <h4>လေ့ကျင့်ခန်း</h4>
+                                <p>နှစ်ခုသော ဂဏန်းများကို ပေါင်းထည့်ပေးသော function တစ်ခုရေးပါ။</p>
+                                <button class="btn btn-primary" onclick="runPractice2()">Run Code</button>
+                                <div class="practice-result" id="practice-result-2"></div>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "အောက်ပါ function declaration များအနက် မှန်ကန်သောပုံစံကို ရွေးချယ်ပါ။",
+                            options: [
+                                "function myFunction => {}",
+                                "const myFunction = function {}",
+                                "function myFunction() {}",
+                                "myFunction() => {}"
+                            ],
+                            correct: 2
+                        }
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Modern JavaScript",
+                level: "intermediate",
+                description: "ES6+ features, Async/Await, Modules, Array Methods များကို လေ့လာပါ။",
+                duration: "၁၅ နာရီ",
+                lessons: 12,
+                icon: "fas fa-code",
+                lessons: [
+                    {
+                        id: 1,
+                        title: "ES6+ Features - Destructuring, Spread Operator",
+                        content: `
+                            <h3>Modern JavaScript Features</h3>
+                            <p>ES6 (ECMAScript 2015) နှင့် ၎င်း၏နောက်ပိုင်း versions များတွင် JavaScript ကို ပိုမိုခေတ်မီစေသော features အသစ်များစွာ ထည့်သွင်းပေးထားသည်။</p>
+                            
+                            <div class="code-editor">
+                                <span class="code-comment">// Destructuring Assignment</span><br>
+                                <span class="code-comment">// Array Destructuring</span><br>
+                                <span class="code-keyword">let</span> numbers = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];<br>
+                                <span class="code-keyword">let</span> [a, b, c] = numbers;<br>
+                                console.<span class="code-function">log</span>(a, b, c); <span class="code-comment">// 1, 2, 3</span><br><br>
+                                
+                                <span class="code-comment">// Object Destructuring</span><br>
+                                <span class="code-keyword">let</span> person = {<br>
+                                &nbsp;&nbsp;name: <span class="code-string">"Alice"</span>,<br>
+                                &nbsp;&nbsp;age: <span class="code-number">25</span>,<br>
+                                &nbsp;&nbsp;city: <span class="code-string">"New York"</span><br>
+                                };<br>
+                                <span class="code-keyword">let</span> {name, age} = person;<br>
+                                console.<span class="code-function">log</span>(name, age); <span class="code-comment">// "Alice", 25</span><br><br>
+                                
+                                <span class="code-comment">// Spread Operator</span><br>
+                                <span class="code-keyword">let</span> arr1 = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>];<br>
+                                <span class="code-keyword">let</span> arr2 = [<span class="code-number">4</span>, <span class="code-number">5</span>, <span class="code-number">6</span>];<br>
+                                <span class="code-keyword">let</span> combined = [...arr1, ...arr2];<br>
+                                console.<span class="code-function">log</span>(combined); <span class="code-comment">// [1, 2, 3, 4, 5, 6]</span><br><br>
+                                
+                                <span class="code-comment">// Rest Parameters</span><br>
+                                <span class="code-keyword">function</span> <span class="code-function">sum</span>(...numbers) {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">return</span> numbers.<span class="code-function">reduce</span>((total, num) => total + num, <span class="code-number">0</span>);<br>
+                                }<br>
+                                console.<span class="code-function">log</span>(<span class="code-function">sum</span>(<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>)); <span class="code-comment">// 10</span>
+                            </div>
+                            
+                            <div class="practice-area">
+                                <h4>လေ့ကျင့်ခန်း</h4>
+                                <p>Object destructuring အသုံးပြု၍ person object မှ firstName နှင့် lastName ကို ခွဲထုတ်ပါ။</p>
+                                <button class="btn btn-primary" onclick="runPractice9()">Run Code</button>
+                                <div class="practice-result" id="practice-result-9"></div>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "Array နှစ်ခုကို ပေါင်းစပ်ရန် မည်သည့် operator ကိုသုံးမည်နည်း။",
+                            options: [
+                                "concat operator",
+                                "spread operator",
+                                "join operator",
+                                "merge operator"
+                            ],
+                            correct: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Advanced JavaScript",
+                level: "advanced",
+                description: "Design Patterns, Performance Optimization, Testing နှင့် ရှုပ်ထွေးသော Concepts များ။",
+                duration: "၂၀ နာရီ",
+                lessons: 10,
+                icon: "fas fa-rocket",
+                lessons: [
+                    {
+                        id: 1,
+                        title: "Closures and Scope",
+                        content: `
+                            <h3>Understanding Closures</h3>
+                            <p>Closure သည် function တစ်ခု၏ ပြင်ပရှိ variables များကို remember လုပ်နိုင်စွမ်းရှိသော feature တစ်ခုဖြစ်သည်။</p>
+                            
+                            <div class="code-editor">
+                                <span class="code-comment">// Simple closure example</span><br>
+                                <span class="code-keyword">function</span> <span class="code-function">outerFunction</span>() {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">let</span> outerVariable = <span class="code-string">"I'm from outer function"</span>;<br><br>
+                                &nbsp;&nbsp;<span class="code-keyword">function</span> <span class="code-function">innerFunction</span>() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;console.<span class="code-function">log</span>(outerVariable);<br>
+                                &nbsp;&nbsp;}<br><br>
+                                &nbsp;&nbsp;<span class="code-keyword">return</span> innerFunction;<br>
+                                }<br><br>
+                                
+                                <span class="code-keyword">let</span> closureExample = <span class="code-function">outerFunction</span>();<br>
+                                <span class="code-function">closureExample</span>(); <span class="code-comment">// "I'm from outer function"</span><br><br>
+                                
+                                <span class="code-comment">// Practical closure example - counter</span><br>
+                                <span class="code-keyword">function</span> <span class="code-function">createCounter</span>() {<br>
+                                &nbsp;&nbsp;<span class="code-keyword">let</span> count = <span class="code-number">0</span>;<br><br>
+                                &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-keyword">function</span>() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;count++;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> count;<br>
+                                &nbsp;&nbsp;};<br>
+                                }<br><br>
+                                
+                                <span class="code-keyword">let</span> counter = <span class="code-function">createCounter</span>();<br>
+                                console.<span class="code-function">log</span>(<span class="code-function">counter</span>()); <span class="code-comment">// 1</span><br>
+                                console.<span class="code-function">log</span>(<span class="code-function">counter</span>()); <span class="code-comment">// 2</span><br>
+                                console.<span class="code-function">log</span>(<span class="code-function">counter</span>()); <span class="code-comment">// 3</span>
+                            </div>
+                            
+                            <div class="practice-area">
+                                <h4>လေ့ကျင့်ခန်း</h4>
+                                <p>Closure အသုံးပြု၍ multiplier function တစ်ခုဖန်တီးပါ။</p>
+                                <button class="btn btn-primary" onclick="runPractice10()">Run Code</button>
+                                <div class="practice-result" id="practice-result-10"></div>
+                            </div>
+                        `,
+                        quiz: {
+                            question: "Closure ဆိုသည်မှာ -",
+                            options: [
+                                "Function တစ်ခုသည် ၎င်း၏ scope ပြင်ပ variable များကို မှတ်မိနိုင်စွမ်းရှိခြင်း",
+                                "Function တစ်ခုသည် ၎င်း၏ scope အတွင်းရှိ variable များကိုသာ အသုံးပြုနိုင်ခြင်း",
+                                "Variable များကို function အတွင်းသို့ ပိတ်ထားခြင်း",
+                                "Function များကို object များအတွင်း ပိတ်ထားခြင်း"
+                            ],
+                            correct: 0
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // User progress tracking
+        let userProgress = {
+            completedLessons: [],
+            currentCourse: null,
+            currentLesson: 0
+        };
+
+        // DOM Elements
+        const homeSection = document.getElementById('home-section');
+        const lessonSection = document.getElementById('lesson-section');
+        const progressSection = document.getElementById('progress-section');
+        const coursesGrid = document.getElementById('courses-grid');
+        const lessonContent = document.getElementById('lesson-content');
+        const lessonTitle = document.getElementById('lesson-title');
+        const progressFill = document.getElementById('progress-fill');
+        const completedLessonsEl = document.getElementById('completed-lessons');
+        const totalLessonsEl = document.getElementById('total-lessons');
+        const quizContainer = document.getElementById('quiz-container');
+        const loginModal = document.getElementById('login-modal');
+        const registerModal = document.getElementById('register-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const closeLogin = document.getElementById('close-login');
+        const closeRegister = document.getElementById('close-register');
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const toast = document.getElementById('toast');
+        const protectionOverlay = document.getElementById('protection-overlay');
+        const closeProtection = document.getElementById('close-protection');
+        const mainHeader = document.getElementById('main-header');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCourses();
+            setupEventListeners();
+            updateProgress();
+            setupCopyProtection();
+            
+            // Add animation to feature cards on scroll
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s, transform 0.5s';
+                observer.observe(card);
+            });
+
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    mainHeader.classList.add('scrolled');
+                } else {
+                    mainHeader.classList.remove('scrolled');
+                }
+            });
+        });
+
+        // Setup copy protection
+        function setupCopyProtection() {
+            // Disable right-click
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                showToast('မူပိုင်ခွင့် ကာကွယ်ထားသော ကုဒ်များဖြစ်ပါသည်။', 'error');
+            });
+
+            // Disable text selection
+            document.addEventListener('selectstart', function(e) {
+                e.preventDefault();
+            });
+
+            // Disable keyboard shortcuts for copy, cut, paste
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'x' || e.key === 'v' || e.key === 'a')) {
+                    e.preventDefault();
+                    protectionOverlay.style.display = 'flex';
+                }
+            });
+
+            // Close protection overlay
+            closeProtection.addEventListener('click', function() {
+                protectionOverlay.style.display = 'none';
+            });
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toast.textContent = message;
+            toast.className = 'toast';
+            toast.classList.add(type, 'show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load courses to the page
+        function loadCourses() {
+            coursesGrid.innerHTML = '';
+            
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-image">
+                        <i class="${course.icon}"></i>
+                    </div>
+                    <div class="course-content">
+                        <span class="course-level ${course.level}">${getLevelText(course.level)}</span>
+                        <h3>${course.title}</h3>
+                        <p>${course.description}</p>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> ${course.duration}</span>
+                            <span><i class="far fa-play-circle"></i> ${course.lessons} သင်ခန်းစာ</span>
+                        </div>
+                    </div>
+                `;
+                
+                courseCard.addEventListener('click', () => {
+                    openCourse(course);
+                });
+                
+                coursesGrid.appendChild(courseCard);
+            });
+        }
+
+        // Get level text in Burmese
+        function getLevelText(level) {
+            switch(level) {
+                case 'beginner': return 'အခြေခံ';
+                case 'intermediate': return 'အလယ်အလတ်';
+                case 'advanced': return 'အဆင့်မြင့်';
+                default: return level;
+            }
+        }
+
+        // Open a course and show its lessons
+        function openCourse(course) {
+            userProgress.currentCourse = course.id;
+            userProgress.currentLesson = 0;
+            
+            if (course.lessons && course.lessons.length > 0) {
+                showLesson(course.lessons[0]);
+            }
+            
+            homeSection.style.display = 'none';
+            lessonSection.style.display = 'block';
+            progressSection.style.display = 'none';
+        }
+
+        // Show a specific lesson
+        function showLesson(lesson) {
+            lessonTitle.textContent = lesson.title;
+            lessonContent.innerHTML = lesson.content;
+            userProgress.currentLesson = lesson.id;
+            
+            // Load quiz if available
+            if (lesson.quiz) {
+                loadQuiz(lesson.quiz);
+            } else {
+                quizContainer.innerHTML = '';
+            }
+        }
+
+        // Load quiz for the lesson
+        function loadQuiz(quiz) {
+            quizContainer.innerHTML = `
+                <div class="quiz-question">
+                    <h3>အကဲဖြတ်ခြင်း</h3>
+                    <p>${quiz.question}</p>
+                </div>
+                <ul class="quiz-options" id="quiz-options">
+                    ${quiz.options.map((option, index) => `
+                        <li data-index="${index}">${option}</li>
+                    `).join('')}
+                </ul>
+                <div id="quiz-result" style="margin-top: 1rem;"></div>
+            `;
+            
+            // Add event listeners to quiz options
+            const quizOptions = document.querySelectorAll('#quiz-options li');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const selectedIndex = parseInt(this.getAttribute('data-index'));
+                    checkAnswer(selectedIndex, quiz.correct);
+                });
+            });
+        }
+
+        // Check quiz answer
+        function checkAnswer(selected, correct) {
+            const quizOptions = document.querySelectorAll('#quiz-options li');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            quizOptions.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            if (selected === correct) {
+                quizOptions[selected].classList.add('correct');
+                resultDiv.innerHTML = '<p style="color: var(--success);">✓ မှန်ကန်ပါသည်!</p>';
+                
+                // Mark lesson as completed if not already
+                if (!userProgress.completedLessons.includes(userProgress.currentLesson)) {
+                    userProgress.completedLessons.push(userProgress.currentLesson);
+                    updateProgress();
+                    showToast('သင်ခန်းစာ ပြီးဆုံးပါပြီ!', 'success');
+                }
+            } else {
+                quizOptions[selected].classList.add('incorrect');
+                quizOptions[correct].classList.add('correct');
+                resultDiv.innerHTML = '<p style="color: var(--accent);">✗ မှားယွင်းနေပါသည်။ နမူနာကိုပြန်လည်ဆန်းစစ်ပါ။</p>';
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = e.target.getAttribute('data-section');
+                    
+                    homeSection.style.display = section === 'home' ? 'block' : 'none';
+                    lessonSection.style.display = section === 'courses' ? 'block' : 'none';
+                    progressSection.style.display = section === 'progress' ? 'block' : 'none';
+                    
+                    if (section === 'progress') {
+                        updateProgress();
+                    }
+                });
+            });
+            
+            // Back to courses button
+            document.getElementById('back-to-courses').addEventListener('click', () => {
+                homeSection.style.display = 'block';
+                lessonSection.style.display = 'none';
+                progressSection.style.display = 'none';
+            });
+            
+            // Start learning button
+            document.getElementById('start-learning').addEventListener('click', () => {
+                openCourse(courses[0]);
+            });
+            
+            // Next and previous lesson buttons
+            document.getElementById('next-lesson').addEventListener('click', nextLesson);
+            document.getElementById('prev-lesson').addEventListener('click', prevLesson);
+            
+            // Auth buttons
+            loginBtn.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+            
+            registerBtn.addEventListener('click', () => {
+                registerModal.style.display = 'flex';
+            });
+            
+            // Close modals
+            closeLogin.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+            });
+            
+            closeRegister.addEventListener('click', () => {
+                registerModal.style.display = 'none';
+            });
+            
+            // Switch between login and register
+            showRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'flex';
+            });
+            
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                registerModal.style.display = 'none';
+                loginModal.style.display = 'flex';
+            });
+            
+            // Form submissions
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Simulate login
+                if (email && password) {
+                    loginModal.style.display = 'none';
+                    showToast('အကောင့်သို့ အောင်မြင်စွာ ဝင်ရောက်ပြီးပါပြီ!', 'success');
+                } else {
+                    showToast('ကျေးဇူးပြု၍ အချက်အလက်များ ဖြည့်သွင်းပါ။', 'error');
+                }
+            });
+            
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+                
+                // Simulate registration
+                if (name && email && password && confirm) {
+                    if (password === confirm) {
+                        registerModal.style.display = 'none';
+                        showToast('အကောင့် အောင်မြင်စွာ ဖန်တီးပြီးပါပြီ!', 'success');
+                    } else {
+                        showToast('စကားဝှက်များ ကိုက်ညီမှုမရှိပါ။', 'error');
+                    }
+                } else {
+                    showToast('ကျေးဇူးပြု၍ အချက်အလက်များ ဖြည့်သွင်းပါ။', 'error');
+                }
+            });
+            
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    loginModal.style.display = 'none';
+                }
+                if (e.target === registerModal) {
+                    registerModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Navigate to next lesson
+        function nextLesson() {
+            const currentCourse = courses.find(course => course.id === userProgress.currentCourse);
+            if (currentCourse && currentCourse.lessons) {
+                const currentIndex = currentCourse.lessons.findIndex(lesson => lesson.id === userProgress.currentLesson);
+                const nextIndex = (currentIndex + 1) % currentCourse.lessons.length;
+                showLesson(currentCourse.lessons[nextIndex]);
+            }
+        }
+
+        // Navigate to previous lesson
+        function prevLesson() {
+            const currentCourse = courses.find(course => course.id === userProgress.currentCourse);
+            if (currentCourse && currentCourse.lessons) {
+                const currentIndex = currentCourse.lessons.findIndex(lesson => lesson.id === userProgress.currentLesson);
+                const prevIndex = (currentIndex - 1 + currentCourse.lessons.length) % currentCourse.lessons.length;
+                showLesson(currentCourse.lessons[prevIndex]);
+            }
+        }
+
+        // Update progress display
+        function updateProgress() {
+            const totalLessons = courses.reduce((total, course) => total + (course.lessons ? course.lessons.length : 0), 0);
+            const completed = userProgress.completedLessons.length;
+            const percentage = totalLessons > 0 ? (completed / totalLessons) * 100 : 0;
+            
+            progressFill.style.width = `${percentage}%`;
+            completedLessonsEl.textContent = `ပြီးဆုံးသော သင်ခန်းစာများ: ${completed}`;
+            totalLessonsEl.textContent = `စုစုပေါင်း သင်ခန်းစာများ: ${totalLessons}`;
+            
+            // Update completed courses list
+            const completedList = document.getElementById('completed-courses-list');
+            completedList.innerHTML = '<h4>ပြီးဆုံးထားသော သင်ခန်းစာများ</h4>';
+            
+            if (completed === 0) {
+                completedList.innerHTML += '<p>မည်သည့် သင်ခန်းစာကိုမှ မပြီးဆုံးသေးပါ။</p>';
+            } else {
+                const list = document.createElement('ul');
+                userProgress.completedLessons.forEach(lessonId => {
+                    // Find the lesson title
+                    let lessonTitle = "Unknown Lesson";
+                    courses.forEach(course => {
+                        if (course.lessons) {
+                            const lesson = course.lessons.find(l => l.id === lessonId);
+                            if (lesson) {
+                                lessonTitle = lesson.title;
+                            }
+                        }
+                    });
+                    
+                    const listItem = document.createElement('li');
+                    listItem.textContent = `${lessonTitle} (သင်ခန်းစာ ${lessonId})`;
+                    list.appendChild(listItem);
+                });
+                completedList.appendChild(list);
+            }
+        }
+
+        // Practice functions
+        function runPractice1() {
+            const result = document.getElementById('practice-result-1');
+            result.innerHTML = `
+                <p>Variable များ သတ်မှတ်ခြင်း:</p>
+                <div class="code-editor">
+                    <span class="code-keyword">let</span> firstName = <span class="code-string">"John"</span>;<br>
+                    <span class="code-keyword">const</span> birthYear = <span class="code-number">1990</span>;<br>
+                    <span class="code-keyword">var</span> isOnline = <span class="code-keyword">false</span>;<br><br>
+                    console.<span class="code-function">log</span>(firstName); <span class="code-comment">// "John"</span><br>
+                    console.<span class="code-function">log</span>(birthYear); <span class="code-comment">// 1990</span><br>
+                    console.<span class="code-function">log</span>(isOnline); <span class="code-comment">// false</span>
+                </div>
+            `;
+            result.classList.add('show');
+        }
+
+        function runPractice2() {
+            const result = document.getElementById('practice-result-2');
+            result.innerHTML = `
+                <p>Function ဖန်တီးခြင်း:</p>
+                <div class="code-editor">
+                    <span class="code-keyword">function</span> <span class="code-function">addNumbers</span>(a, b) {<br>
+                    &nbsp;&nbsp;<span class="code-keyword">return</span> a + b;<br>
+                    }<br><br>
+                    
+                    <span class="code-keyword">let</span> sum = <span class="code-function">addNumbers</span>(<span class="code-number">5</span>, <span class="code-number">3</span>);<br>
+                    console.<span class="code-function">log</span>(sum); <span class="code-comment">// 8</span>
+                </div>
+            `;
+            result.classList.add('show');
+        }
+
+        function runPractice9() {
+            const result = document.getElementById('practice-result-9');
+            result.innerHTML = `
+                <p>Object destructuring:</p>
+                <div class="code-editor">
+                    <span class="code-keyword">let</span> person = {<br>
+                    &nbsp;&nbsp;firstName: <span class="code-string">"John"</span>,<br>
+                    &nbsp;&nbsp;lastName: <span class="code-string">"Doe"</span>,<br>
+                    &nbsp;&nbsp;age: <span class="code-number">30</span><br>
+                    };<br><br>
+                    
+                    <span class="code-comment">// Destructuring assignment</span><br>
+                    <span class="code-keyword">let</span> {firstName, lastName} = person;<br><br>
+                    
+                    console.<span class="code-function">log</span>(firstName); <span class="code-comment">// "John"</span><br>
+                    console.<span class="code-function">log</span>(lastName); <span class="code-comment">// "Doe"</span>
+                </div>
+            `;
+            result.classList.add('show');
+        }
+
+        function runPractice10() {
+            const result = document.getElementById('practice-result-10');
+            result.innerHTML = `
+                <p>Closure အသုံးပြု၍ multiplier function:</p>
+                <div class="code-editor">
+                    <span class="code-keyword">function</span> <span class="code-function">createMultiplier</span>(multiplier) {<br>
+                    &nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-keyword">function</span>(number) {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> number * multiplier;<br>
+                    &nbsp;&nbsp;};<br>
+                    }<br><br>
+                    
+                    <span class="code-keyword">let</span> double = <span class="code-function">createMultiplier</span>(<span class="code-number">2</span>);<br>
+                    <span class="code-keyword">let</span> triple = <span class="code-function">createMultiplier</span>(<span class="code-number">3</span>);<br><br>
+                    
+                    console.<span class="code-function">log</span>(<span class="code-function">double</span>(<span class="code-number">5</span>)); <span class="code-comment">// 10</span><br>
+                    console.<span class="code-function">log</span>(<span class="code-function">triple</span>(<span class="code-number">5</span>)); <span class="code-comment">// 15</span>
+                </div>
+            `;
+            result.classList.add('show');
+        }
+    </script>
+</body>
+</html>
